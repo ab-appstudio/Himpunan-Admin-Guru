@@ -271,6 +271,24 @@
             #printArea { display: block !important; width: 100% !important; box-shadow: none !important; margin: 0 !important; }
             .a4-portrait, .a4-landscape { width: 100% !important; min-height: auto !important; padding: 0 !important; margin: 0 !important; box-shadow: none !important; }
         }
+    
+        /* PERBAIKAN CETAK MULTI HALAMAN */
+        @page { size: A4 portrait; margin: 10mm; }
+        @page lanskap { size: A4 landscape; margin: 10mm; }
+        @media print {
+            html, body, #blogger-full-wrapper, #printPreviewModal, #previewContainer, #printArea {
+                display: block !important; position: static !important; inset: auto !important;
+                width: auto !important; height: auto !important; min-height: 0 !important; max-height: none !important;
+                overflow: visible !important; transform: none !important; backdrop-filter: none !important;
+            }
+            .a4-landscape { page: lanskap; }
+            /* tabel panjang (30 baris atau lebih) dirapatkan agar tidak tumpah */
+            #printArea tbody:has(tr:nth-child(30)) td { padding-top: 1px !important; padding-bottom: 1px !important; }
+            #printArea table:has(tbody tr:nth-child(30)) + .ttd-block { margin-top: 12px !important; }
+            #printArea table:has(tbody tr:nth-child(30)) + .ttd-block .ttd-space { height: 55px !important; }
+            #printArea thead { display: table-header-group; }
+            #printArea tr, #printArea .ttd-block, #printArea .kop-surat { break-inside: avoid; page-break-inside: avoid; }
+        }
     </style>
 </head>
 <body class="bg-[#EEF0FA] antialiased selection:bg-indigo-500 selection:text-white">
